@@ -14,7 +14,7 @@ export class PicoNumber
      */
     static fixed(value : any, decimals : number = 2) : string
     {
-        if ( !Mix.isNum(value) ) {
+        if ( typeof value !== 'number' ) {
             value = Mix.num(value);
         }
 
@@ -244,7 +244,7 @@ export class PicoNumber
         let radlat2 = (Math.PI * this.float(cord2.lat)) / 180;
 
         let theta = this.float(cord1.lng) - this.float(cord2.lng);
-        let radtheta = (theta) / 180;
+        let radtheta = (Math.PI * theta) / 180;
 
         let dist = this.combine([
             Math.sin(radlat1) * Math.sin(radlat2),
@@ -254,7 +254,7 @@ export class PicoNumber
         dist = (Math.acos(dist > 1 ? 1 : dist) * 180) /
             Math.PI * 60 * 1.1515;
 
-        return miles ? dist * 1.609344 : dist;
+        return miles ? dist : dist * 1.609344;
     }
 
 }

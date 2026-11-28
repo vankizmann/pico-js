@@ -59,6 +59,6 @@ export const Event : Signal = new Proxy({}, {
  * @returns {string}
  */
 export const UUID = function () : string {
-    console.warn('UUID() is deprecated, use Hash.make() instead.');
-    return Hash.make();
+    console.warn('UUID() is deprecated, use Hash.uuid() instead.');
+    return Hash.uuid();
 };

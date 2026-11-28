@@ -1,10 +1,10 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert';
-import { Locale } from "#src/index.esm.js";
+import { Locale } from "#src/index.esm.ts";
 
-Locale.INTL_TEXT = {
+Locale.set({
     'foo': 'bar', 'bar': { 'foo': 'nix' }
-};
+});
 
 describe('Locale.js', () => {
 

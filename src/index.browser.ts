@@ -22,11 +22,13 @@ type Pico = {
     Any: typeof pi.Any,
     Event: typeof pi.Event,
     UUID: typeof pi.UUID,
-}
+};
+
+// @ts-ignore
 globalThis.pi = pi;
 
 globalThis.addEventListener && globalThis.addEventListener('beforeunload', () => {
-    pi.Arr.map(pi.Dom.$events, ({ el, cb, event }) => {
+    pi.Arr.map(pi.Dom.$events, ({ el, cb, event } : any) => {
         return (el.removeEventListener(event, cb), null);
     });
 });

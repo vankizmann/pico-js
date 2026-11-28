@@ -1,5 +1,5 @@
 import { Bench } from 'tinybench';
-import { Dom, Hash, Now } from "#src/index.esm.js";
+import { Dom, Hash, Now } from "#src/index.esm.ts";
 // import { Dom as _Dom } from "#src/index.js";
 
 const bench = new Bench(BENCH_CFG || {});
@@ -9,6 +9,15 @@ const bench = new Bench(BENCH_CFG || {});
 TASK_CFG.legacy && bench.add('Legacy Dom.find()', () => {
     // _Dom.find('#red').closest('#app');
     // _Dom.find('#red').attr('style', 'width: 100px; height: 100px; background: blue;');
+});
+
+TASK_CFG.native && bench.add('querySelector()', () => {
+
+    document.querySelector('#red').closest('#app');
+
+    document.querySelector('#red').setAttribute(...[
+        'style', 'width: 100px; height: 100px; background: yellow;'
+    ]);
 });
 
 bench.add('Dom.find()', () => {

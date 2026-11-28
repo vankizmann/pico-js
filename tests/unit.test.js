@@ -29,7 +29,7 @@ globalThis.form.append('a', 'v1');
 globalThis.form.append('b', 'v2');
 globalThis.form.append('c', 'v2');
 
-import("./unit/Locale.unit.test.js");
-import("./unit/Hash.unit.test.js");
-import("./unit/Object.unit.test.js");
-import("./unit/Mixed.unit.test.js");
+await import("./unit/Locale.unit.test.js");
+await import("./unit/Hash.unit.test.js");
+await import("./unit/Object.unit.test.js");
+await import("./unit/Mixed.unit.test.js");

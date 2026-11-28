@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert';
-import { Obj } from "#src/index.esm.js";
+import { Obj } from "#src/index.esm.ts";
 
 describe('PicoObject.js', () => {
 
@@ -66,11 +66,11 @@ describe('PicoObject.js', () => {
         assert.deepStrictEqual(obj1, { no: 'yes', foo: 'v1' });
     });
 
-    test('Obj.each test', () => {
+    test('Obj.map test', () => {
         let obj1 = { no: 'yes', foo: 'v1' };
         let obj2 = Obj.map(obj1, (val, key) => key);
-        assert.deepStrictEqual(obj1, { no: 'yes', foo: 'v1' });
-        assert.deepStrictEqual(obj2, { no: 'no', foo: 'foo' });
+        assert.strictEqual(obj2, obj1);
+        assert.deepStrictEqual(obj1, { no: 'no', foo: 'foo' });
     });
 
     test('Obj.assign test', () => {

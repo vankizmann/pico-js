@@ -1,5 +1,5 @@
 import { Bench } from 'tinybench';
-import { Now, Locale } from "#src/index.esm.js";
+import { Now, Locale } from "#src/index.esm.ts";
 // import { Locale as _Locale } from "#src/index.js";
 
 const bench = new Bench(BENCH_CFG || {});

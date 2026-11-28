@@ -1,0 +1,18 @@
+body {
+    font-family: system-ui, sans-serif;
+    margin: 24px;
+    color: #222222;
+}
+
+dt {
+    margin-top: 16px;
+    font-family: ui-monospace, monospace;
+    font-weight: 600;
+}
+
+dd {
+    margin: 4px 0 0;
+    font-family: ui-monospace, monospace;
+    color: #6b5f00;
+    word-break: break-word;
+}

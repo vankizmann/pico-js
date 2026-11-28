@@ -2,9 +2,8 @@
 .ignore.js
 yarn.lock
 yarn-error.log
+/.openidea
 /.idea
 /node_modules
 /dist
 /types
-/docs/dist
-/docs/index.html

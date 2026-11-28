@@ -1,5 +1,4 @@
-import { Arr, Hash, Mix, Obj, Str } from "#src/index.esm.js";
-import { Obj as _Obj,  Arr as _Arr } from "#src/index.js";
+import { Arr, Hash, Mix, Obj, Now } from "#src/index.esm.ts";
 import _ from "lodash";
 import * as util from "node:util";
 
@@ -101,59 +100,9 @@ let obj2 = {
 
 // console.log(Obj.filter(obj2, (val) => ! Mix.isRef(val)));
 
-let arr2 = [
-    {
-        foo: 'v1',
-        childs: [
-            {
-                foo: 'v1.1',
-                childs: []
-            },
-            {
-                foo: 'v1.2',
-                childs: []
-            }
-        ]
-    },
-    {
-        foo: 'v2',
-        childs: [
-            {
-                foo: 'v2.2',
-                childs: [
-                    {
-                        foo: 'v2.2.1',
-                        childs: []
-                    },
-                    {
-                        foo: 'v2.2.2',
-                        childs: []
-                    }
-                ]
-            },
-            {
-                foo: 'v2.2',
-                childs: []
-            }
-        ]
-    }
-];
-
-console.log('xxxx');
-
-_Arr.recursive(arr2, 'childs', (el, cascade) => {
-    console.log('----', cascade);
-    // console.log(...args);
-    el.foo = 'no-' + el.foo;
-});
-
-console.log('xxxx', util.inspect(arr2, { depth: null }));
-
-Arr.recursive(arr2, 'childs', (el, cascade) => {
-    console.log('----', cascade);
-    // console.log(...args);
-    el.foo = 'ye-' + el.foo;
-});
-
-console.log('xxxx', util.inspect(arr2, { depth: null }));
+console.log(Now.make().liveformat());
+console.log(Now.make('-10seconds').liveformat());
+console.log(Now.make('-8minutes').liveformat());
+console.log(Now.make('-3hours').liveformat());
+console.log(Now.make('-10hours').liveformat());
 

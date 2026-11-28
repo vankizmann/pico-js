@@ -348,7 +348,7 @@ export class PicoDomAttribute
     stateClass(cls : any, state : boolean = true) : PicoDom
     {
         if ( this.els.length > 1 ) {
-            return this.each((el : any) => Dom.find(el).stateClass(cls));
+            return this.each((el : any) => Dom.find(el).stateClass(cls, state));
         }
 
         if ( !state ) {
