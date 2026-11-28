@@ -5,8 +5,8 @@ import starterCss from "./playground/starter.css?raw";
 import starterJs from "./playground/starter.js?raw";
 
 // CodePen only takes a prefilled pen as a POST to /pen/define, so the button
-// is a form that opens the new pen in a tab. The library comes from the CDN
-// browser build, which puts every module on the global `pi`.
+// is a form that opens the new pen in a tab. The starter imports the library
+// as an ES module from the CDN; CodePen runs JS with imports as a module.
 const props = defineProps({
     title: { type: String, default: 'pico-js playground' },
     html: { type: String, default: starterHtml },
@@ -15,11 +15,9 @@ const props = defineProps({
     label: { type: String, default: 'Open in CodePen' },
 });
 
-const script = 'https://cdn.jsdelivr.net/npm/@kizmann/pico-js@2/dist/pico-js.browser.js';
-
 const data = computed(() => {
     return JSON.stringify({
-        title: props.title, html: props.html, css: props.css, js: props.js, js_external: script, editors: '001',
+        title: props.title, html: props.html, css: props.css, js: props.js, editors: '001',
     });
 });
 </script>

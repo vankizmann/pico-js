@@ -9,11 +9,10 @@ latest 2.x release from the CDN, so you can try every module without installing 
 
 <CodePen />
 
-To use the library in a pen of your own, add this script under **Settings → JS → Add
-External Scripts**:
+To use the library in a pen of your own, import it at the top of the JS panel:
 
-```
-https://cdn.jsdelivr.net/npm/@kizmann/pico-js@2/dist/pico-js.browser.js
+```js
+import { Arr, Obj } from "https://cdn.jsdelivr.net/npm/@kizmann/pico-js@2/dist/pico-js.esm.js";
 ```
 
 <!--@include: ../../README.md#usage-->

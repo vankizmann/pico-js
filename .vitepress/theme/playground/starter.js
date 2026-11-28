@@ -1,6 +1,4 @@
-// The browser build puts every module on the global `pi`.
-
-const { Arr, Obj, Str, Now, For, Dom } = pi;
+import { Arr, Obj, Str, Now, For, Dom } from "https://cdn.jsdelivr.net/npm/@kizmann/pico-js@2/dist/pico-js.esm.js";
 
 const users = [
     { id: 1, name: 'Ada Lovelace', role: 'admin' },
