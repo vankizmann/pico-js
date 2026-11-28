@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert';
-import { Mix } from "#src/index.esm.js";
+import { Mix } from "#src/index.esm.ts";
 
 describe('Mixed.js', () => {
 

@@ -118,18 +118,18 @@ export class PicoDomBuilder
     }
 
     /**
-     * Replace element with value
+     * Replace first element with value
      *
-     * @example Dom.find("div").replace("<span></span>")
+     * @example Dom.find("div").replace(node)
      *
-     * @param {any} value Replacement value
+     * @param {any} value Replacement node
      * @returns {PicoDom} Current instance
      */
     replace(value : any) : PicoDom
     {
-        this.parent().each((el : any) => {
-            (el.insertBefore(value, el), el.removeChild(el));
-        });
+        if ( this.el && this.el.parentNode ) {
+            this.el.parentNode.replaceChild(value, this.el);
+        }
 
         return <PicoDom> <unknown> this;
     }

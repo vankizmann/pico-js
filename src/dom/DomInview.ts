@@ -122,7 +122,7 @@ export class PicoDomInview
     viewoffX() : any
     {
         if ( this.el == null ) {
-            return { top: 0, bot: 0 };
+            return { left: 0, right: 0 };
         }
 
         let [viewport, width] = [
@@ -154,10 +154,10 @@ export class PicoDomInview
      */
     inviewX(boundry : any = null) : number
     {
-        let { left, right } : any = Dom.find(boundry).viewoffY();
+        let { left, right } : any = Dom.find(boundry).viewoffX();
 
-        let [viewport, height] = [
-            Dom.win().innerHeight - right - left, this.height()
+        let [viewport, width] = [
+            Dom.win().innerWidth - right - left, this.width()
         ];
 
         let [offset, scroll] = [
@@ -166,11 +166,11 @@ export class PicoDomInview
 
         let inview = Math.max(0, scroll + viewport - offset + left);
 
-        if ( inview > height ) {
-            inview = Math.min(height, viewport + height - inview);
+        if ( inview > width ) {
+            inview = Math.min(width, viewport + width - inview);
         }
 
-        return Math.max(0, inview);
+        return Math.min(Math.max(0, inview), viewport);
     }
 
     /**

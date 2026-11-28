@@ -429,7 +429,7 @@ export class PicoArray
         }
 
         if ( Mix.isObj(value[childs]) ) {
-            result.push(fn(cascade)(value[childs]));
+            fn(cascade)(value[childs]);
         }
 
         if ( Mix.isArr(value[childs]) ) {
@@ -512,7 +512,7 @@ export class PicoArray
         });
 
         // @ts-ignore
-        return Obj.assign(...result);
+        return Obj.assign({}, ...result);
     }
 
     /**
@@ -962,7 +962,13 @@ export class PicoArray
      */
     static splices(value : any[], indexies : any[], length : number = 1) : Array<any>
     {
-        this.each(indexies, (index : number) => {
+        // Remove from the highest index down; removing a lower one first would
+        // shift every later item and the remaining indexes would miss them.
+        const sorted = [...indexies].sort((a : any, b : any) => {
+            return Mix.num(b) - Mix.num(a);
+        });
+
+        this.each(sorted, (index : number) => {
             this.splice(value, index, length);
         });
 

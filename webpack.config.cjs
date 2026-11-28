@@ -1,19 +1,6 @@
-const fs = require('fs');
 const path = require("path");
 const webpack = require("webpack");
-const HtmlWebpackPlugin = require("html-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
-const MiniCssExtractPlugin = require("mini-css-extract-plugin");
-
-let themes = {
-    // './docs/src/scss/index-light.scss': '../docs/dist/light.css',
-    // './docs/src/scss/index-dark.scss': '../docs/dist/dark.css',
-};
-
-let scripts = {
-    './src/speedcheck.js': './dist/speedcheck.js',
-    './src/index.js': './dist/pico-js.js'
-};
 
 let libJs = {
     optimization: {
@@ -56,87 +43,7 @@ let libJs = {
 };
 
 
-let docJs = {
-    entry: ["./docs/src/js/index.cjs"],
-    module: {
-        rules: [
-            {
-                test: /.c?js$/,
-                include: [
-                    path.resolve('src'),
-                ],
-                loader: 'babel-loader',
-                options: {
-                    configFile: path.resolve('babel.config.cjs')
-                },
-            },
-            {
-                test: /.ts$/,
-                include: [
-                    path.resolve('src'),
-                    path.resolve('node_modules/@kizmann/pico-js'),
-                ],
-                loader: 'babel-loader',
-                options: {
-                    configFile: path.resolve('babel.config.cjs')
-                },
-            }
-        ],
-    },
-    externals: {
-        //
-    },
-    resolve: {
-        alias: {
-            '@kizmann/pico-js': path.resolve('src/index.js')
-        }
-    }
-};
-
-let themeFn = (entry, target) => ({
-    entry: [entry],
-    module: {
-        rules: [
-            {
-                test: /\.scss$/,
-                include: [
-                    path.resolve(entry.replace(/\/[^\/]+\.scss$/, ''))
-                ],
-                use: [
-                    MiniCssExtractPlugin.loader, 'css-loader', 'postcss-loader', 'sass-loader'
-                ]
-            }
-        ],
-
-    },
-    plugins: [
-        new MiniCssExtractPlugin({
-            filename: target
-        })
-    ],
-    output: {
-        filename: ".ignore.js",
-        path: path.resolve(__dirname, "dist"),
-    }
-});
-
 module.exports = function (env, argv) {
-
-    let docConfig = {
-        inject: false, base: 'https://pico-js.local', logoSvg: '', loaderCss: ''
-    }
-
-    if ( fs.existsSync('./assets/pico-js-dark.svg') ) {
-        docConfig.logoSvg = fs.readFileSync('./assets/pico-js-dark.svg', 'utf8');
-    }
-
-    if ( fs.existsSync('./docs/src/scss/theme/loader.scss') ) {
-        docConfig.loaderCss = fs.readFileSync('./docs/src/scss/theme/loader.scss', 'utf8');
-    }
-
-    if ( argv.mode === 'production' ) {
-        docConfig.base = 'https://vankizmann.github.io/pico-js';
-    }
 
     libJs.mode = argv.mode;
 
@@ -164,39 +71,42 @@ module.exports = function (env, argv) {
 
     }, libJs);
 
+    // A real ES module, so it can be imported in Node and straight from a CDN
+    // in the browser; the browser bundle above keeps the global `pi`.
     let moduleJsBundle = Object.assign({
 
         entry: ["./src/index.esm.ts"],
 
+        experiments: {
+            outputModule: true,
+        },
+
         output: {
             filename: "pico-js.esm.js",
             path: path.resolve(__dirname, "dist"),
-            library: 'pi',
-            libraryTarget: "umd",
+            library: {
+                type: 'module',
+            },
         },
 
     }, libJs);
 
-    let docJsBundle = Object.assign({
+    // UMD for require(), AMD and plain script tags. Until 2.1 this was what
+    // pico-js.esm.js contained; globalThis instead of self lets it load in Node.
+    let umdJsBundle = Object.assign({
+
+        entry: ["./src/index.esm.ts"],
 
         output: {
-            filename: "dist/docs.js",
-            path: path.resolve(__dirname, "docs"),
+            filename: "pico-js.umd.cjs",
+            path: path.resolve(__dirname, "dist"),
+            globalObject: 'globalThis',
+            library: {
+                name: 'pi', type: 'umd',
+            },
         },
 
-        plugins: [
-            new HtmlWebpackPlugin(Object.assign({
-                template: path.resolve('./docs/index.template.html'),
-            }, docConfig))
-        ]
-
-    }, docJs);
-
-    let themeList = [];
-
-    Object.keys(themes).forEach((key, index) => {
-        themeList[index] = themeFn(key, themes[key]);
-    });
+    }, libJs);
 
     let loaderOptions = new webpack.LoaderOptionsPlugin({
         minimize: true
@@ -204,17 +114,12 @@ module.exports = function (env, argv) {
 
     if ( argv.mode === 'development' ) {
         return [
-            browserJsBundle, moduleJsBundle, //docJsBundle, ...themeList
+            browserJsBundle, moduleJsBundle, umdJsBundle,
         ];
     }
 
-    browserJsBundle.plugins.push(loaderOptions);
-    moduleJsBundle.plugins.push(loaderOptions);
-    docJsBundle.plugins.push(loaderOptions);
-
-    themeList.forEach((cfg) => {
-        cfg.plugins.push(loaderOptions);
-    });
+    // The bundles share the plugin list of libJs, so one push covers all.
+    libJs.plugins.push(loaderOptions);
 
     let terserOptions = {
         mangle: true
@@ -232,13 +137,9 @@ module.exports = function (env, argv) {
 
     browserJsBundle.optimization = optimization;
     moduleJsBundle.optimization = optimization;
-    docJsBundle.optimization = optimization;
-
-    themeList.forEach((cfg) => {
-        cfg.optimization = optimization;
-    });
+    umdJsBundle.optimization = optimization;
 
     return [
-        browserJsBundle, moduleJsBundle, //docJsBundle, ...themeList
+        browserJsBundle, moduleJsBundle, umdJsBundle,
     ];
 }

@@ -1,4 +1,4 @@
-import { Hash, Obj } from "#src/index.esm.js";
+import { Hash, Obj } from "#src/index.esm.ts";
 
 globalThis.TASK_CFG = {
     detail: true, native: true, legacy: false

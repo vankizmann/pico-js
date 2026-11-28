@@ -1,5 +1,5 @@
 import { Bench } from 'tinybench';
-import { Mix, Now } from "#src/index.esm.js";
+import { Mix, Now } from "#src/index.esm.ts";
 import _ from "lodash";
 
 const bench = new Bench(BENCH_CFG || {});

@@ -1,5 +1,5 @@
 import { Bench } from 'tinybench';
-import { Hash, Now } from "#src/index.esm.js";
+import { Hash, Now } from "#src/index.esm.ts";
 // import uuid from "uuid";
 
 const bench = new Bench(BENCH_CFG || {});
@@ -8,6 +8,10 @@ const bench = new Bench(BENCH_CFG || {});
 
 TASK_CFG.detail && bench.add('UUID.v4', () => {
     // uuid.v4();
+});
+
+TASK_CFG.native && bench.add('crypto.randomUUID()', () => {
+    crypto.randomUUID();
 });
 
 bench.add('Hash.uuid', () => {

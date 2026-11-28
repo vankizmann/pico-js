@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert';
-import { Hash } from "#src/index.esm.js";
+import { Hash } from "#src/index.esm.ts";
 
 describe('Hash.js', () => {
 

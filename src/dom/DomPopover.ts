@@ -24,7 +24,7 @@ export class PicoDomPopover
      * @param {any} [options] Popover options
      * @returns {any} Position result
      */
-    popover(target : any, position : string = 'botttom-center', options : any = {}) : any
+    popover(target : any, position : string = 'bottom-center', options : any = {}) : any
     {
         if ( /^(top|bottom)-/.test(position) ) {
             return this.popoverY(target, position, options);
@@ -200,9 +200,9 @@ export class PicoDomPopover
             x: window.innerWidth, y: window.innerHeight
         };
 
-        let broken = offset.y + self.height > win.y;
+        let broken = offset.x + self.width > win.x;
 
-        if ( offset.y < 0 ) {
+        if ( offset.x < 0 ) {
             broken = true;
         }
 

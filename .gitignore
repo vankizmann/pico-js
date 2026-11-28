@@ -2,6 +2,7 @@
 .ignore.js
 yarn.lock
 yarn-error.log
+/.openidea
 /.idea
 /node_modules
 /types

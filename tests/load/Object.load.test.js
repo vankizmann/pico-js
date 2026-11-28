@@ -1,5 +1,5 @@
 import { Bench } from 'tinybench';
-import { Now, Obj } from "#src/index.esm.js";
+import { Now, Obj } from "#src/index.esm.ts";
 // import { Obj as _Obj } from "#src/index.js";
 import _ from "lodash";
 
@@ -47,6 +47,10 @@ if ( OBJECT_CFG.get ) {
         // _Obj.get(medobj, 'name.cheese.noway.swiss.foobar');
     });
 
+    TASK_CFG.native && bench.add('Optional chaining (get)', () => {
+        medobj?.name?.cheese?.noway?.swiss?.foobar;
+    });
+
     bench.add('Obj.get (string)', () => {
         Obj.get(medobj, 'name.cheese.noway.swiss.foobar');
     });
@@ -73,6 +77,10 @@ if ( OBJECT_CFG.set ) {
 
     TASK_CFG.legacy && bench.add('Legacy Obj.set (string)', () => {
         // _Obj.set({}, 'name.cheese.noway.swiss.foobar', 'nowo');
+    });
+
+    TASK_CFG.native && bench.add('Object literal (set)', () => {
+        ({ name: { cheese: { noway: { swiss: { foobar: 'nowo' } } } } });
     });
 
     bench.add('Obj.set (string)', () => {
@@ -130,6 +138,10 @@ TASK_CFG.legacy && bench.add('Legacy Obj.each', () => {
     _Obj.each(getobj(), () => null);
 });
 
+TASK_CFG.native && bench.add('Object.keys().forEach()', () => {
+    Object.keys(getobj()).forEach(() => null);
+});
+
 bench.add('Obj.each', () => {
     Obj.each(getobj(), () => null);
 });
@@ -142,6 +154,13 @@ TASK_CFG.detail && bench.add('_.map', () => {
 
 TASK_CFG.legacy && bench.add('Legacy Obj.map', () => {
     _Obj.map(getobj(), () => null);
+});
+
+TASK_CFG.native && bench.add('Object.keys() + assign (map)', () => {
+
+    let obj = getobj();
+
+    Object.keys(obj).forEach((key) => obj[key] = null);
 });
 
 bench.add('Obj.map', () => {
@@ -158,6 +177,10 @@ TASK_CFG.legacy && bench.add('Legacy Obj.assign', () => {
     _Obj.assign(getobj(), { foo: 'bar' }, { 'ed': 'brad' });
 });
 
+TASK_CFG.native && bench.add('Object.assign()', () => {
+    Object.assign(getobj(), { foo: 'bar' }, { 'ed': 'brad' });
+});
+
 bench.add('Obj.assign', () => {
     Obj.assign(getobj(), { foo: 'bar' }, { 'ed': 'brad' });
 });
@@ -170,6 +193,10 @@ TASK_CFG.detail && bench.add('_.cloneDeep', () => {
 
 TASK_CFG.legacy && bench.add('Legacy Obj.clone', () => {
     _Obj.clone(getobj());
+});
+
+TASK_CFG.native && bench.add('structuredClone() (object)', () => {
+    structuredClone(getobj());
 });
 
 bench.add('Obj.clone', () => {

@@ -1,6 +1,6 @@
 {
     "name": "@kizmann/pico-js",
-    "version": "2.1.5",
+    "version": "2.2.0",
     "license": "MIT",
     "type": "module",
     "private": false,
@@ -10,6 +10,9 @@
     "unpkg": "./dist/pico-js.browser.js",
     "jsnext:main": "./dist/pico-js.esm.js",
     "typings": "./types/index.esm.d.ts",
+    "imports": {
+        "#src/*": "./src/*"
+    },
     "files": [
         "dist/",
         "src/",
@@ -23,8 +26,12 @@
     "scripts": {
         "build": "webpack --mode production --config webpack.config.cjs",
         "watch": "webpack --watch --mode development --config webpack.config.cjs",
-        "test:unit": "node --test ./tests/unit.test.js",
-        "test:load": "node ./tests/load.test.js"
+        "test:unit": "bun test ./tests/unit.test.js",
+        "test:load": "bun ./tests/load.test.js",
+        "test:debug": "bun ./tests/debug.test.js",
+        "docs:dev": "vitepress dev",
+        "docs:build": "vitepress build",
+        "docs:preview": "vitepress preview"
     },
     "devDependencies": {
         "@babel/core": "^7.4.5",
@@ -50,11 +57,9 @@
         "terser-webpack-plugin": "^4.2.3",
         "tinybench": "^6.0.0",
         "typescript": "^5.9.3",
+        "vitepress": "^1.6.4",
         "webpack": "^5.0.0",
         "webpack-cli": "^4.0.0",
         "webpack-dev-server": "^4.0.0"
-    },
-    "dependencies": {
-        "docsify": "^4.13.1"
     }
 }

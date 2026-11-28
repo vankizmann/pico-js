@@ -1,4 +1,4 @@
-import { Locale, Mix, Obj, Str } from "../index.esm.ts";
+import { Locale, Mix, Obj, Arr, Str } from "../index.esm.ts";
 import { PicoNow, PicoNowInterface } from "../utils/Now.ts";
 import PicoNowDefault from "./NowDefault.js";
 import PicoNowHuman from "./NowHuman.js";
@@ -11,7 +11,7 @@ export const NOW_FORMAT : any = {
     'LT': 'HH:mm',
     'LTS': 'HH:mm:ss',
     'LTSD': 'DD/MM/YYYY HH:mm:ss',
-}
+};
 
 export const NOW_PARSE : any = {
     'second': 'ss',
@@ -20,6 +20,13 @@ export const NOW_PARSE : any = {
     'date': 'DD',
     'month': 'MM',
     'year': 'YYYY'
+};
+
+export const NOW_LIVETIME = {
+    1: 'just now',
+    60: ':s second ago|:s seconds ago',
+    3600: ':m minute ago|:m minutes ago',
+    10800: ':h hour ago|:h hours ago'
 };
 
 export interface PicoNowFormat extends PicoNowInterface,
@@ -177,6 +184,59 @@ export class PicoNowFormat
         });
 
         return format;
+    }
+
+    /**
+     * Format date relative to now
+     *
+     * @example Now.make("-30seconds").liveformat() // => "30 seconds ago"
+     * @example Now.make("2026-01-01").liveformat("L") // => "01/01/2026"
+     *
+     * @param {string} [fallback] Output format past the last NOW_LIVETIME step
+     * @returns {string} Relative or formatted string
+     */
+    liveformat(fallback : string = 'LTSD')
+    {
+        const diff = (Date.now() - this.time()) / 1000;
+
+        let [format, keys] = [
+            null, Mix.keys(NOW_LIVETIME)
+        ];
+
+        for (let i = 0;  keys[i] && ! format; i++) {
+            if (Mix.num(keys[i]) >= diff) format = NOW_LIVETIME[keys[i]];
+        }
+
+        if ( format === null ) {
+            return this.format(fallback);
+        }
+
+        const options = {
+            's': Math.floor(diff),
+            'm': Math.floor(diff / 60),
+            'h': Math.floor(diff / 3600),
+            'd': Math.floor(diff / 10800),
+        };
+
+        let count = 0;
+
+        if ( /:s/.test(format) ) {
+            count = options['s'];
+        }
+
+        if ( /:m/.test(format) ) {
+            count = options['m'];
+        }
+
+        if ( /:h/.test(format) ) {
+            count = options['h'];
+        }
+
+        if ( /:d/.test(format) ) {
+            count = options['d'];
+        }
+
+        return Locale.choice(format, count, options)
     }
 
     /**
