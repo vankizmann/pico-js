@@ -37,32 +37,98 @@
     height: 30px;
 }
 
-/* Soft brand glow behind the home hero image. */
-:root {
-    --vp-home-hero-image-background-image: linear-gradient(-45deg, #ecd408 50%, #f2de3a 50%);
-    --vp-home-hero-image-filter: blur(72px) opacity(0.35);
+/* The sidebar's sticky curtain hides the links scrolling up under the logo.
+ * VitePress pins it with a fixed top of -64px, which only fits its default
+ * 64px nav; with the taller nav a 12px strip of links showed above the logo. */
+.VPSidebar .curtain {
+    top: calc(var(--vp-nav-height) * -1);
 }
 
-/* The hero image shows code, so it gets more room than the default 320px to
- * keep the text readable. The SVG has no intrinsic size, so a max-width alone
- * leaves it at the browser default of 300px; it needs an explicit width. */
-.VPHero .image-src {
-    width: min(320px, 90vw);
-    height: auto;
-    max-width: none;
-    max-height: none;
-}
-
-@media (min-width: 640px) {
-    .VPHero .image-src {
-        width: 400px;
-    }
-}
-
+/* The sticky curtain alone still lets links through in some browsers and
+ * during overscroll. The logo area spans the sidebar width and the nav sits
+ * above the sidebar, so giving it the sidebar background covers them for good.
+ * The extra .VPNav outweighs the scoped VitePress rule. */
 @media (min-width: 960px) {
-    .VPHero .image-src {
-        width: 460px;
+    .VPNav .VPNavBar.has-sidebar .title {
+        background-color: var(--vp-sidebar-bg-color);
     }
+}
+
+/* VitePress fades the background behind the logo over 0.5 s, so it lagged behind
+ * when moving between pages with and without a sidebar or switching the theme. It
+ * changes at once here. */
+.VPNav .VPNavBar .title {
+    transition: none;
+}
+
+/*
+ * Home page: colour rising from the bottom edge, like light under a dark horizon,
+ * the same as on the nano-ui and coloa-js docs. Three large, soft circles anchored
+ * far below the bottom edge, sized in vw so the shape holds at every width. Their
+ * colours sit around the brand: orange on the right, the pico-js yellow in the
+ * middle and lime, at half strength, on the left. The layer is fixed to the
+ * window, so it always reaches the bottom edge, and sits behind the content. It
+ * is mirrored and moved down a tenth of the window, so a smaller x below means
+ * further right on screen.
+ */
+.VPHome::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transform: translateY(10%) scaleX(-1);
+    background:
+        radial-gradient(circle 90vw at -24% 184%, rgba(249, 115, 22, 0.9), transparent 100%),
+        radial-gradient(circle 70vw at 18% 160%, rgba(236, 212, 8, 0.98), transparent 100%),
+        radial-gradient(circle 48vw at 100% 150%, rgba(132, 204, 22, 0.49), transparent 100%);
+}
+
+/* The hero is centred: headline, one short line at 16 px and the buttons. The
+ * logo already sits in the nav, so the hero carries no image. VitePress caps the
+ * headline at 576 px and aligns it left for a hero with an image; without one it
+ * may use the full width. */
+.VPHome .VPHero .container {
+    text-align: center;
+}
+
+.VPHome .VPHero .main {
+    max-width: none;
+    margin: 0 auto;
+}
+
+.VPHome .VPHero .heading {
+    align-items: center;
+}
+
+.VPHome .VPHero .text {
+    max-width: none;
+}
+
+.VPHome .VPHero .tagline {
+    max-width: none;
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.VPHome .VPHero .actions {
+    justify-content: center;
+}
+
+.VPHome .VPFeature .title {
+    font-size: 18px;
+}
+
+/* VitePress keeps the nav transparent at the top of the home page; here the whole
+ * bar stays solid, so the gradients never run behind it. */
+.VPNav .VPNavBar.home,
+.VPNav .VPNavBar.home .content-body {
+    background-color: var(--vp-nav-bg-color);
+}
+
+.VPNav .VPNavBar.home .divider-line {
+    background-color: var(--vp-c-gutter);
 }
 
 /* VitePress shows tables as blocks so they can scroll, which leaves them only

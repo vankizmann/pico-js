@@ -186,4 +186,24 @@ describe('Mixed.js', () => {
         assert.strictEqual(Mix.bool(0), false);
     });
 
+    test('Mix.extend test', () => {
+        assert.deepStrictEqual(Mix.extend({ a: 1 }, { b: 2 }), { a: 1, b: 2 });
+        assert.deepStrictEqual(Mix.extend({ a: 1 }, null), { a: 1 });
+        assert.deepStrictEqual(Mix.extend({}, { a: 1, b: 2 }, ['b']), { a: 1 });
+
+        const getter = Mix.extend({}, { x: 1, get y() { return this.x + 1; } });
+        assert.strictEqual(getter.y, 2);
+
+        class Parent { get name() { return 'parent'; } size() { return 'parent'; } }
+        class Child extends Parent { get name() { return 'child'; } get size() { return this.scope.size; } }
+
+        const child = Mix.extend({ scope: { size: 'md' } }, Child.prototype);
+        assert.strictEqual(child.name, 'child');
+        assert.strictEqual(child.size, 'md');
+
+        let called = 0;
+        Mix.extend({ set a(v) { called++; } }, { a: 1 });
+        assert.strictEqual(called, 1);
+    });
+
 });

@@ -4,9 +4,6 @@ layout: home
 hero:
   text: A small JavaScript helper library
   tagline: Utilities for arrays, objects, strings, numbers, dates and the DOM, in one package.
-  image:
-    src: /hero.svg
-    alt: Code editor showing pico-js modules
   actions:
     - theme: brand
       text: Get started

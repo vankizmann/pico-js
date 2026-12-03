@@ -1,4 +1,4 @@
-/plugin install claude-mem# AGENTS.md
+# AGENTS.md
 
 ## Syntax
 

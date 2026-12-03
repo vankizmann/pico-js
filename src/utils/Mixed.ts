@@ -573,25 +573,19 @@ export class PicoMixed
             return target;
         }
 
-        let proto = Object.getPrototypeOf(value);
-
         for ( const key of Object.getOwnPropertyNames(value) ) {
 
             if ( exclude.length && Arr.has(exclude, key) ) {
                 continue;
             }
 
-            let desc = Object.getOwnPropertyDescriptor(proto, key);
+            const desc = Object.getOwnPropertyDescriptor(value, key);
 
-            if ( !desc ) {
-                desc = Object.getOwnPropertyDescriptor(value, key);
+            if ( ! desc.get && ! desc.set ) {
+                target[key] = desc.value;
             }
 
-            if ( !desc || (!desc.get && !desc.set) ) {
-                target[key] = value[key];
-            }
-
-            if ( desc && (desc.get || desc.set) ) {
+            if ( desc.get || desc.set ) {
                 Object.defineProperty(target, key, desc);
             }
         }
